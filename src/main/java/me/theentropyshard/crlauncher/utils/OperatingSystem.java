@@ -19,10 +19,6 @@
 package me.theentropyshard.crlauncher.utils;
 
 import com.sun.jna.Platform;
-import me.theentropyshard.crlauncher.CRLauncher;
-import me.theentropyshard.crlauncher.gui.dialogs.instancesettings.datatransfer.TransferableFile;
-import me.theentropyshard.crlauncher.gui.dialogs.instancesettings.datatransfer.TransferableImage;
-import me.theentropyshard.crlauncher.logging.Log;
 
 import java.awt.*;
 import java.awt.datatransfer.StringSelection;
@@ -34,11 +30,44 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+import me.theentropyshard.crlauncher.CRLauncher;
+import me.theentropyshard.crlauncher.gui.dialogs.instancesettings.datatransfer.TransferableFile;
+import me.theentropyshard.crlauncher.gui.dialogs.instancesettings.datatransfer.TransferableImage;
+import me.theentropyshard.crlauncher.logging.Log;
+
 public enum OperatingSystem {
     WINDOWS,
     LINUX,
     MACOS,
     UNKNOWN;
+
+    public Path getAppDataDir(String dirName) {
+        String userHome = System.getProperty("user.home");
+
+        return switch (this) {
+            case WINDOWS -> {
+                String localAppData = System.getenv("LOCALAPPDATA");
+                Path base = (localAppData != null && !localAppData.isBlank())
+                    ? Path.of(localAppData) : Path.of(userHome, "AppData", "Local");
+                yield base.resolve(dirName);
+            }
+
+            case MACOS -> Path.of(userHome, "Library", "Application Support", dirName);
+
+            case LINUX -> {
+                String xdgDataHome = System.getenv("XDG_DATA_HOME");
+                Path base = (xdgDataHome != null && !xdgDataHome.isBlank())
+                    ? Path.of(xdgDataHome) : Path.of(userHome, ".local", "share");
+                yield base.resolve(dirName);
+            }
+
+            case UNKNOWN -> {
+                Log.warn("Unable to determine operating system! Installation directory will be used for storing game files. They will be deleted on the next app update!");
+
+                yield Path.of(System.getProperty("user.dir"));
+            }
+        };
+    }
 
     public String getJavaExecutableName() {
         if (this == OperatingSystem.WINDOWS) {
@@ -93,7 +122,7 @@ public enum OperatingSystem {
                     Log.warn("Unable to browse '" + uri + "' using java.awt.Desktop: " + e.getMessage());
                 }
             } else {
-                if (OperatingSystem.isLinux()){
+                if (OperatingSystem.isLinux()) {
                     try {
                         List<String> arguments = new ArrayList<>();
                         arguments.add("xdg-open");
@@ -102,7 +131,7 @@ public enum OperatingSystem {
                         ProcessBuilder builder = new ProcessBuilder(arguments);
                         builder.start();
                     } catch (IOException e) {
-                        Log.warn("Unable to use xdg-open '" + uri +"' :" + e.getMessage());
+                        Log.warn("Unable to use xdg-open '" + uri + "' :" + e.getMessage());
                     }
                 } else {
                     Log.warn("Unable to browse '" + uri + "' using java.awt.Desktop: action 'BROWSE' not supported");
