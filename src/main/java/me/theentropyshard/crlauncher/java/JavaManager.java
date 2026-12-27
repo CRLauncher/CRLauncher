@@ -39,14 +39,14 @@ import me.theentropyshard.crlauncher.utils.OperatingSystem;
 public class JavaManager {
     private static final Map<JavaVersion, Map<OperatingSystem, String>> JRE_DOWNLOADS = Map.of(
         JavaVersion.VERSION_17, Map.of(
-            OperatingSystem.WINDOWS, "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.6%2B10/OpenJDK17U-jre_x64_windows_hotspot_17.0.6_10.zip",
-            OperatingSystem.LINUX, "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.6%2B10/OpenJDK17U-jre_x64_linux_hotspot_17.0.6_10.tar.gz",
-            OperatingSystem.MACOS, "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.6%2B10/OpenJDK17U-jre_x64_mac_hotspot_17.0.6_10.tar.gz"
+            OperatingSystem.WINDOWS, "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.9%2B9.1/OpenJDK17U-jre_x64_windows_hotspot_17.0.9_9.zip",
+            OperatingSystem.LINUX, "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.9%2B9/OpenJDK17U-jre_x64_linux_hotspot_17.0.9_9.tar.gz",
+            OperatingSystem.MACOS, "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.9%2B9/OpenJDK17U-jre_x64_mac_hotspot_17.0.9_9.tar.gz"
         ),
-        JavaVersion.VERSION_24, Map.of(
-            OperatingSystem.WINDOWS, "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24.0.2%2B12/OpenJDK24U-jre_x64_windows_hotspot_24.0.2_12.zip",
-            OperatingSystem.LINUX, "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24.0.2%2B12/OpenJDK24U-jre_x64_linux_hotspot_24.0.2_12.tar.gz",
-            OperatingSystem.MACOS, "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24.0.2%2B12/OpenJDK24U-jre_x64_mac_hotspot_24.0.2_12.tar.gz"
+        JavaVersion.VERSION_25, Map.of(
+            OperatingSystem.WINDOWS, "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_windows_hotspot_25.0.5.1_2.zip",
+            OperatingSystem.LINUX, "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+            OperatingSystem.MACOS, "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_mac_hotspot_25.0.5.1_2.tar.gz"
         )
     );
 
@@ -147,8 +147,8 @@ public class JavaManager {
     }
 
     public enum JavaVersion {
-        VERSION_17("jdk-17.0.6+10-jre"),
-        VERSION_24("jdk-24.0.2+12-jre");
+        VERSION_17("jdk-17.0.9+9-jre"),
+        VERSION_25("jdk-25.0.5.1+2-jre");
 
         private final String dirName;
 

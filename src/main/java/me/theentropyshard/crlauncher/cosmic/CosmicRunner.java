@@ -144,7 +144,7 @@ public class CosmicRunner extends Thread {
                     JavaManager javaManager = CRLauncher.getInstance().getJavaManager();
 
                     JavaManager.JavaVersion version = cosmicVersion.isHigherThan(new SemanticVersion(0, 4, 10)) ?
-                        JavaManager.JavaVersion.VERSION_24 : JavaManager.JavaVersion.VERSION_17;
+                        JavaManager.JavaVersion.VERSION_25 : JavaManager.JavaVersion.VERSION_17;
 
                     if (!javaManager.isJREInstalled(version)) {
                         ProgressDialog jreDownloadDialog = new ProgressDialog("Downloading JRE");
