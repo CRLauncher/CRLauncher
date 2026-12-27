@@ -18,16 +18,22 @@
 
 package me.theentropyshard.crlauncher;
 
+import java.nio.file.Path;
+
 import me.theentropyshard.crlauncher.logging.Log;
+import me.theentropyshard.crlauncher.utils.OperatingSystem;
 
 public class Main {
     public static void main(String[] args) {
         Args theArgs = Args.parse(args);
 
-        LauncherProperties.LOGS_DIR.install(theArgs.getWorkDir().resolve("logs"));
+        Path workDir = (System.getProperty("jpackage.app-path") == null) ?
+            theArgs.getWorkDir() : OperatingSystem.getCurrent().getAppDataDir(BuildConfig.APP_NAME + "Data");
+
+        LauncherProperties.LOGS_DIR.install(workDir.resolve("logs"));
 
         try {
-            new CRLauncher(theArgs, args, theArgs.getWorkDir());
+            new CRLauncher(theArgs, args, workDir);
         } catch (Throwable t) {
             Log.start();
             Log.error("Unable to start the launcher", t);
