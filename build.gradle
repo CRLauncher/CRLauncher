@@ -159,6 +159,7 @@ jpackage {
         winShortcut = true
         winShortcutPrompt = true
         winDirChooser = true
+        icon = layout.projectDirectory.file("src/main/resources/assets/images/icons/logo/CRLauncher.ico")
     }
 
     linux {
@@ -170,6 +171,7 @@ jpackage {
         linuxPackageName = "crlauncher"
         linuxShortcut = true
         linuxRpmLicenseType = "GPL-3.0"
+        icon = layout.projectDirectory.file("src/main/resources/assets/images/icons/logo/icon_silver_256x.png")
 
         arguments = List.of(
                 "--useXdgDataHome",
@@ -181,6 +183,7 @@ jpackage {
         type = ImageType.DMG
         macAppCategory = "Entertainment"
         macPackageName = "me.theentropyshard.crlauncher"
+        icon = layout.projectDirectory.file("src/main/resources/assets/images/icons/logo/CRLauncher.icns")
     }
 }
 
