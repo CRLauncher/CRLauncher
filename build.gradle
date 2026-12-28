@@ -26,7 +26,7 @@ plugins {
 }
 
 group = 'me.theentropyshard'
-version = '2.0.0'
+version = '2.0.1'
 description = 'CRLauncher'
 
 def theMainClass = 'me.theentropyshard.crlauncher.Main'
